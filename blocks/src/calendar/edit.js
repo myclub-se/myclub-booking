@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, useMemo, useCallback} from '@wordpress/element';
 import {InspectorControls, useBlockProps} from '@wordpress/block-editor';
-import {PanelBody, PanelRow, SelectControl} from '@wordpress/components';
+import {PanelBody, PanelRow, SelectControl, TextControl} from '@wordpress/components';
 import './editor.scss';
 import {__} from "@wordpress/i18n";
 
@@ -45,6 +45,7 @@ function ensureStyleElement(el) {
 
 export default function Edit( { attributes, setAttributes } ) {
 	const [calendarTitle, setCalendarTitle] = useState('');
+	const [calendarHeight, setCalendarHeight] = useState('');
 	const [posts, setPosts] = useState([]);
 	const {apiFetch} = wp;
 	const {useSelect} = wp.data;
@@ -96,7 +97,8 @@ export default function Edit( { attributes, setAttributes } ) {
 			locale: getCalendarLocale(currentLocale),
 			smallScreen: window.innerWidth < 960,
 			plugins: [dayGridPlugin, timeGridPlugin, listPlugin],
-			showEvent: (arg) => handleShowEvent(arg)
+			showEvent: (arg) => handleShowEvent(arg),
+			height: attributes.height || calendarHeight || undefined,
 		});
 
 		const calendar = new Calendar(el, options);
@@ -107,11 +109,12 @@ export default function Edit( { attributes, setAttributes } ) {
 			calendar.destroy();
 			calendarRef.current = null;
 		};
-	}, [startOfWeek, currentLocale, attributes.bookable_id]);
+	}, [startOfWeek, currentLocale, attributes.bookable_id, calendarHeight, attributes.height]);
 
 	useEffect(() => {
 		apiFetch( { path: '/myclub/v1/options' } ).then(options => {
-			setCalendarTitle ( options.myclub_booking_calendar_title );
+			setCalendarTitle( options.myclub_booking_calendar_title );
+			setCalendarHeight( options.myclub_booking_calendar_height || '' );
 		} );
 
 		getMyClubBookables( setPosts, selectPostLabel );
@@ -128,6 +131,17 @@ export default function Edit( { attributes, setAttributes } ) {
 							options={ posts }
 							onChange={ ( value ) => {
 								setAttributes({bookable_id: value});
+							} }
+						/>
+					</PanelRow>
+					<PanelRow>
+						<TextControl
+							label={ __( 'Calendar height', 'myclub-booking' ) }
+							value={ attributes.height }
+							placeholder={ calendarHeight || __( 'e.g. auto, 100%, 600', 'myclub-booking' ) }
+							help={ __( 'Override the default height. Leave empty to use the site setting.', 'myclub-booking' ) }
+							onChange={ ( value ) => {
+								setAttributes( { height: value } );
 							} }
 						/>
 					</PanelRow>

@@ -3,6 +3,9 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 $myclub_booking_header = get_option( 'myclub_booking_calendar_title' );
+$myclub_booking_calendar_height = ( isset( $attributes['height'] ) && $attributes['height'] !== '' )
+    ? $attributes['height']
+    : get_option( 'myclub_booking_calendar_height', '' );
 
 ?>
     <div class="myclub-booking-calendar">
@@ -27,6 +30,7 @@ $myclub_booking_header = get_option( 'myclub_booking_calendar_title' );
              data-locale="<?php echo esc_attr( get_locale() ); ?>"
              data-bookable-id="<?php echo esc_attr( $myclub_booking_bookable_id ); ?>"
              data-first-day-of-week="<?php echo esc_attr( get_option( 'start_of_week', 1 ) ); ?>"
+             <?php if ( !empty( $myclub_booking_calendar_height ) ) : ?>data-calendar-height="<?php echo esc_attr( $myclub_booking_calendar_height ); ?>"<?php endif; ?>
         ></div>
     </div>
     <div id="selected-slots-panel" class="myclub-selected-slots-panel">

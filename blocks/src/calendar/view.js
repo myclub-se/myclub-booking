@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         firstDay: firstDayOfWeek,
         smallScreen,
         plugins: [],
+        height: calendarEl.dataset.calendarHeight || undefined,
         showEvent: (arg) => {
             toggleSlotSelection(arg.event, selectedSlots, calendar, modal);
         }

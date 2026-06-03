@@ -16,6 +16,13 @@ class Services
         Blocks::class,
     ];
 
+    /**
+     * Iterates through a collection of service classes defined in the SERVICES constant,
+     * instantiates each class, and calls its `register` method if it exists.
+     *
+     * @return void
+     * @since 1.0.0
+     */
     public static function registerServices()
     {
         foreach ( self::SERVICES as $class ) {

@@ -27,6 +27,11 @@ class Activation
                 'name'     => 'myclub_booking_calendar_title',
                 'value'    => __( 'Booking Calendar', 'myclub-booking' ),
                 'autoload' => 'no'
+            ],
+            [
+                'name'     => 'myclub_booking_calendar_height',
+                'value'    => '',
+                'autoload' => 'no'
             ]
         );
     }

@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div><?php esc_attr_e( 'Here are the Gutenberg blocks available from the MyClub booking plugin', 'myclub-booking' )?></div>
             <div><?php esc_attr_e( 'The Gutenberg blocks require a bookable_id parameter.', 'myclub-booking' )?></div>
             <ul>
-                <li><strong><?php esc_attr_e( 'Calendar', 'myclub-booking' ) ?></strong> - <?php myclub_booking_allow_code_html( __( 'The calendar block will display a booking calendar. The available attribute is <code>bookable_id</code> which is the MyClub Bookable item id.', 'myclub-booking' ) ) ?></li>
+                <li><strong><?php esc_attr_e( 'Calendar', 'myclub-booking' ) ?></strong> - <?php myclub_booking_allow_code_html( __( 'The calendar block will display a booking calendar. The available attribute is <code>bookable_id</code> which is the MyClub Bookable item id. Use <code>height</code> to override the calendar height (e.g. "600", "auto", "100%"); leave empty to use the site default.', 'myclub-booking' ) ) ?></li>
             </ul>
             <?php
         } else { ?>
@@ -51,7 +51,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div><?php esc_attr_e( 'Here are the shortcodes available from the MyClub booking plugin', 'myclub-booking' ) ?></div>
             <div><?php esc_attr_e( 'The shortcode requires a bookable_id parameter. The bookable_id parameter can be found in the table below - the bookable_id parameter is required.', 'myclub-booking' )?></div>
             <ul>
-                <li><code>[myclub-booking-calendar]</code> - <?php myclub_booking_allow_code_html( __( 'The calendar shortcode will display a booking calendar. The available attributes are <code>bookable_id</code> which is the MyClub bookable id. This is required.', 'myclub-booking' ) ) ?></li>
+                <li><code>[myclub-booking-calendar]</code> - <?php myclub_booking_allow_code_html( __( 'The calendar shortcode will display a booking calendar. The available attributes are <code>bookable_id</code> which is the MyClub bookable id. This is required. Use <code>height</code> to override the calendar height (e.g. "600", "auto", "100%"); leave empty to use the site default.', 'myclub-booking' ) ) ?></li>
             </ul>
             <?php
                 $myclub_booking_objects = ( new RestApi() )->loadBookables();

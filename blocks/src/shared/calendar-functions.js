@@ -8,7 +8,7 @@ export const getCalendarLocale = (locale) => {
     return locale === 'sv_SE' ? svLocale : enLocale;
 };
 
-export const getFullCalendarOptions = ({labels, events, locale, firstDay, smallScreen, plugins, showEvent}) => {
+export const getFullCalendarOptions = ({labels, events, locale, firstDay, smallScreen, plugins, showEvent, height}) => {
     const rightToolbar = smallScreen ? 'timeGridDay,listMonth' : 'dayGridMonth,timeGridWeek,listMonth';
     const initialView = smallScreen ? 'timeGridDay' : 'timeGridWeek';
 
@@ -57,6 +57,10 @@ export const getFullCalendarOptions = ({labels, events, locale, firstDay, smallS
 
     if (plugins && plugins.length > 0) {
         options.plugins = plugins;
+    }
+
+    if (height) {
+        options.height = /^\d+$/.test(height) ? height + 'px' : height;
     }
 
     return options;

@@ -145,6 +145,13 @@
 
   // ── FullCalendar overrides ────────────────────────────────────────────────
   .fc {
+    // #3829: a 30-minute timeGrid slot at FullCalendar's default lane height is too
+    // short for the two-line event body (time + object name), so the name was clipped.
+    // Give each half-hour lane enough height for both lines.
+    .fc-timegrid-slot {
+      height: 2.5em;
+    }
+
     .fc-list-event-graphic {
       display: none;
     }
@@ -183,6 +190,7 @@
   .myclub-booking-event-time {
     text-align: center;
     width: 100%;
+    line-height: 1.15;
   }
 
   .myclub-booking-event-title {
@@ -190,6 +198,7 @@
     word-wrap: normal;
     text-align: center;
     width: 100%;
+    line-height: 1.15;
   }
 }
 

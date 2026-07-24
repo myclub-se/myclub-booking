@@ -3,7 +3,7 @@
         'name' => 'myclub/myclub-booking',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'e72ddc84240c76498974ed4033cc337b62208524',
+        'reference' => 'f44477cc4302da98c894556ec3d954e804ffc208',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'myclub/common-lib' => array(
-            'pretty_version' => '1.0.3',
-            'version' => '1.0.3.0',
-            'reference' => '305e4ef73395b6f6354229cc1571ffeb935e35bb',
+            'pretty_version' => '1.0.4',
+            'version' => '1.0.4.0',
+            'reference' => 'a7bb7478673b25c2888765bd0fd40815c2e08bc1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../myclub/common-lib',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'myclub/myclub-booking' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'e72ddc84240c76498974ed4033cc337b62208524',
+            'reference' => 'f44477cc4302da98c894556ec3d954e804ffc208',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

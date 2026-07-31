@@ -152,6 +152,21 @@
       height: 2.5em;
     }
 
+    // #3829: in a narrow content column (theme sidebar, many day columns) the time
+    // range itself wrapped onto a second line, which pushed the object name out of
+    // the box. Shrink the timeGrid event body and keep each of the two lines on a
+    // single line — so the body is always exactly two lines and always fits.
+    .fc-timegrid-event .fc-event-title {
+      font-size: 0.7rem;
+
+      .myclub-booking-event-time,
+      .myclub-booking-event-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
     .fc-list-event-graphic {
       display: none;
     }

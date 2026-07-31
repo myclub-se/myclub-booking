@@ -42,10 +42,25 @@ export const getFullCalendarOptions = ({labels, events, locale, firstDay, smallS
                 timeText += ` (${item.extendedProps.meetUpTime.substring(0, 5)})`;
             }
 
-            element.innerHTML = '<div class="myclub-booking-event-time">' +
-                timeText + '</div><div class="myclub-booking-event-title">' +
-                item.title.replaceAll('u0022', '\"') +
-                '</div>';
+            const name = item.title.replaceAll('u0022', '\"');
+
+            // Built with textContent rather than innerHTML — the bookable name comes
+            // from the API and would otherwise be parsed as HTML.
+            const timeElement = document.createElement('div');
+            timeElement.className = 'myclub-booking-event-time';
+            timeElement.textContent = timeText;
+
+            const titleElement = document.createElement('div');
+            titleElement.className = 'myclub-booking-event-title';
+            titleElement.textContent = name;
+
+            element.appendChild(timeElement);
+            element.appendChild(titleElement);
+
+            // In timeGrid views a 30-minute event only has room for the name, so the
+            // time line is hidden there (see style.scss). Keep the full range and the
+            // name reachable on hover, and for names too long for a narrow column.
+            element.title = timeText ? `${timeText} ${name}` : name;
 
             let arrayOfDomNodes = [
                 element
@@ -95,17 +110,19 @@ export const setupEvents = (slots) => {
 }
 
 export const loadEvents = (bookableId) => {
-    return (fetchInfo, successCallback, _) => {
+    return (fetchInfo, successCallback, failureCallback) => {
+        // Both branches below must settle the request — returning without calling
+        // either callback leaves FullCalendar stuck on its loading state.
         if (!bookableId) {
+            successCallback([]);
             return;
         }
         const queryParams = {
             start_date: fetchInfo.start.toISOString().slice(0, 10), end_date: fetchInfo.end.toISOString().slice(0, 10)
         };
         apiFetch({path: addQueryArgs(`/myclub/v1/bookables/${bookableId}/slots`, queryParams)}).then((slots) => {
-            const allSlots = slots.results;
-            successCallback(setupEvents(allSlots));
-        });
+            successCallback(setupEvents(slots?.results || []));
+        }).catch(failureCallback);
     }
 }
 
@@ -191,6 +208,7 @@ export const showBulkBookingDialog = (selectedSlots, calendarRef, modal) => {
     output += `<div class="myclub-input-wrapper"><label for="mc-first">${__("First name", 'myclub-booking')}</label><input id="mc-first" class="myclub-input" name="first_name" type="text" autocomplete="given-name"></div>`;
     output += `<div class="myclub-input-wrapper"><label for="mc-last">${__("Last name", 'myclub-booking')}</label><input id="mc-last" class="myclub-input" name="last_name" type="text" autocomplete="family-name"></div>`;
     output += `<div class="myclub-button-wrapper"><button type="submit" class="myclub-button">${__("Confirm booking", 'myclub-booking')}</button></div>`;
+    output += `<div id="myclub-booking-error" role="alert"></div>`;
     output += `<div id="myclub-payment-link"></div>`;
     output += '</form>';
 
@@ -217,12 +235,20 @@ export const showBulkBookingDialog = (selectedSlots, calendarRef, modal) => {
             bookable_zones_taken: 1,
         }));
 
+        const submitButton = form.querySelector('.myclub-button');
+        const errorTarget = form.querySelector('#myclub-booking-error');
+        const submitLabel = submitButton.textContent;
+
+        // Disable while the request is in flight — the slots are booked on the server
+        // as soon as this resolves, so a second click would book them twice.
+        submitButton.disabled = true;
+        errorTarget.textContent = '';
+
         apiFetch({
             path: '/myclub/v1/bookables/sessions/bulk',
             method: 'POST',
             data: {email, first_name: firstName, last_name: lastName, sessions},
         }).then((res) => {
-            form.querySelector('.myclub-button').disabled = true;
             form.querySelector('.myclub-button').innerHTML = __('Booking successful', 'myclub-booking');
             selectedSlots.splice(0, selectedSlots.length);
             updateSelectedSlotsPanel(selectedSlots, calendarRef, modal);
@@ -236,6 +262,12 @@ export const showBulkBookingDialog = (selectedSlots, calendarRef, modal) => {
             } else {
                 setTimeout(() => closeModal(), 3000);
             }
+        }).catch((error) => {
+            // Without this the dialog just sat there on a failed booking, with no
+            // feedback and no way to retry.
+            submitButton.disabled = false;
+            submitButton.textContent = submitLabel;
+            errorTarget.textContent = error?.message || __('The booking could not be completed. Please try again.', 'myclub-booking');
         });
     });
 };

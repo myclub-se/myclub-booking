@@ -213,3 +213,8 @@ node_modules
 build.sh
 .claude
 .superpowers
+
+# blocks/build/ itself is committed on purpose — compile-plugin.sh zips the working
+# tree, so the plugin ships it. Sourcemaps are not: only `npm start` emits them, and
+# the zip would otherwise carry them into the release.
+blocks/build/**/*.map

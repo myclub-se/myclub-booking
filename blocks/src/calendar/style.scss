@@ -139,12 +139,43 @@
 
           a { color: inherit; }
         }
+
+        #myclub-booking-error:not(:empty) {
+          margin-top: 10px;
+          padding: 9px 12px;
+          border-radius: 8px;
+          font-size: 0.85rem;
+          color: #b91c1c;
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+        }
       }
     }
   }
 
   // ── FullCalendar overrides ────────────────────────────────────────────────
   .fc {
+    // #3829: the object name was clipped in timeGrid views. Two causes: a 30-minute
+    // lane is too short for a two-line body, and in a narrow content column the time
+    // range itself wrapped onto a second line, pushing the name out of the box.
+    // Keep each line on one line so the body never grows past the height it is given.
+    .fc-timegrid-event .fc-event-title {
+      .myclub-booking-event-time,
+      .myclub-booking-event-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    // A 30-minute lane only has room for one line. The event's position in the grid
+    // and the time axis beside it already give the time, and the exact range is in
+    // the tooltip and the booking dialog — so drop the time line on short events
+    // rather than inflating every lane in the calendar.
+    .fc-timegrid-event-short .myclub-booking-event-time {
+      display: none;
+    }
+
     .fc-list-event-graphic {
       display: none;
     }
@@ -183,6 +214,7 @@
   .myclub-booking-event-time {
     text-align: center;
     width: 100%;
+    line-height: 1.15;
   }
 
   .myclub-booking-event-title {
@@ -190,6 +222,7 @@
     word-wrap: normal;
     text-align: center;
     width: 100%;
+    line-height: 1.15;
   }
 }
 

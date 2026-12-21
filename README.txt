@@ -4,7 +4,7 @@ Donate link: https://www.myclub.se
 Tags: groups, members, administration
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -62,8 +62,9 @@ The plugin transmits name and email address of the person who is booking an item
 == Frequently Asked Questions ==
 
 == Changelog ==
-= 1.1.1 =
+= 1.2.0 =
 * Checked plugin for WordPress 7.2 compatibility.
+* Updated the block build tooling and all dependencies. This fixes every open Dependabot security alert.
 
 = 1.1.0 =
 * Checked plugin for WordPress 7.0 compatibility.

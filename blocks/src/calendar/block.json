@@ -16,7 +16,7 @@
 		}
 	},
 	"name": "myclub-booking/calendar",
-	"version": "1.1.1",
+	"version": "1.2.0",
 	"title": "MyClub Booking Calendar",
 	"category": "myclub",
 	"icon": "calendar-alt",

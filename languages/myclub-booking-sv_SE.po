@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MyClub Booking 0.0.1\n"
+"Project-Id-Version: MyClub Booking 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/myclub-booking\n"
 "POT-Creation-Date: 2026-03-16T14:04:12+00:00\n"
 "PO-Revision-Date: 2026-03-16 15:08+0100\n"

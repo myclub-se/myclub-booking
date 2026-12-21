@@ -4,7 +4,7 @@
 Plugin Name: MyClub Booking
 Plugin URI: https://github.com/myclub-se/myclub-booking
 Description: Retrieves booking information from the MyClub member administration platform. Creates a Gutenberg block and shortcode to display bookable items.
-Version: 1.1.1
+Version: 1.2.0
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -28,7 +28,7 @@ if ( file_exists( plugin_dir_path( __FILE__ ) . '/lib/autoload.php' ) ) {
     require_once( plugin_dir_path( __FILE__ ) . '/lib/autoload.php' );
 }
 
-define( 'MYCLUB_BOOKING_PLUGIN_VERSION', '1.1.1' );
+define( 'MYCLUB_BOOKING_PLUGIN_VERSION', '1.2.0' );
 
 if ( file_exists( plugin_dir_path( __FILE__ ) . '/src/Activation.php' ) ) {
     function myclub_booking_activate()

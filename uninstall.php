@@ -13,7 +13,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 // Define the version constant which is normally defined in the main plugin file
 if ( ! defined( 'MYCLUB_BOOKING_PLUGIN_VERSION' ) ) {
-    define( 'MYCLUB_BOOKING_PLUGIN_VERSION', '1.1.0' );
+    define( 'MYCLUB_BOOKING_PLUGIN_VERSION', '1.1.1' );
 }
 
 // Load the autoloader so we can use our Service classes

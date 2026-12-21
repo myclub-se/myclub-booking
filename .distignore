@@ -8,3 +8,6 @@ assets
 compile-plugin.sh
 tools
 myclub-booking.scss
+.nvmrc
+.npmrc
+node_modules

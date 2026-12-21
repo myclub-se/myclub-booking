@@ -1,29 +1,51 @@
 {
 	"name": "myclub-booking",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"description": "Blocks for displaying MyClub booking content on a WordPress site.",
 	"author": "MyClub AB",
 	"license": "GPL-2.0",
 	"main": "build/index.js",
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+		"npm": ">=10.9.0"
+	},
 	"scripts": {
 		"start": "wp-scripts start --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
 		"build": "wp-scripts build --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
 		"format": "wp-scripts format --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
 		"lint:css": "wp-scripts lint-style --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
 		"lint:js": "wp-scripts lint-js --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
-		"packages-update": "wp-scripts packages-update --webpack-src-dir=blocks/src/ --output-path=blocks/build/",
-		"plugin-zip": "wp-scripts plugin-zip --webpack-src-dir=blocks/src/ --output-path=blocks/build/"
+		"packages-update": "wp-scripts packages-update --webpack-src-dir=blocks/src/ --output-path=blocks/build/"
 	},
 	"devDependencies": {
-		"@wordpress/blocks": "^14.9.0",
-		"@wordpress/i18n": "^5.20.0",
-		"@wordpress/scripts": "^30.13.0"
+		"@wordpress/blocks": "^16.2.0",
+		"@wordpress/i18n": "^6.30.0",
+		"@wordpress/scripts": "^35.0.0"
 	},
 	"dependencies": {
-		"@fullcalendar/core": "^6.1.20",
-		"@fullcalendar/daygrid": "^6.1.20",
-		"@fullcalendar/list": "^6.1.20",
-		"@fullcalendar/timegrid": "^6.1.20",
-		"@wordpress/server-side-render": "^5.16.0"
+		"@fullcalendar/core": "^6.1.22",
+		"@fullcalendar/daygrid": "^6.1.22",
+		"@fullcalendar/list": "^6.1.22",
+		"@fullcalendar/timegrid": "^6.1.22",
+		"@wordpress/server-side-render": "^6.33.0"
+	},
+	"overrides": {
+		"websocket-driver": "^0.8.3",
+		"css-what": "^8.1.0",
+		"serialize-javascript": "^7.1.5",
+		"markdownlint-cli": {
+			".": "^0.48.0",
+			"js-yaml": "^4.3.3",
+			"smol-toml": "^1.9.1"
+		},
+		"markdown-it": "^14.3.3",
+		"sockjs": {
+			"uuid": "^11.1.1"
+		},
+		"minimatch@<3.1.4": "^3.1.5",
+		"minimatch@>=7 <11.0.8": "^11.0.8",
+		"glob@>=9 <14.0.6": "^14.0.6",
+		"katex": "^0.19.1",
+		"npm-packlist": "^11.3.2"
 	}
 }
